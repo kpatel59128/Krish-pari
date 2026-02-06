@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pari ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:radial-gradient(circle at top,#ff9acb,#4b0033);
+  font-family:Poppins,sans-serif;
+  color:white;
+}
+
+/* floating roses */
+.rose{
+  position:fixed;
+  top:-10%;
+  font-size:24px;
+  animation: fall linear infinite;
+  opacity:0.8;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg);}
+}
+
+/* main card */
+.card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(10px);
+  border-radius:25px;
+  padding:40px;
+  width:90%;
+  max-width:500px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(255,77,166,0.6);
+}
+
+h1{
+  font-family:"Great Vibes",cursive;
+  font-size:52px;
+  color:#ffd1e8;
+  margin-bottom:15px;
+}
+
+p{
+  font-size:15px;
+  line-height:1.7;
+  color:#ffe6f2;
+}
+
+.buttons{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yes{
+  background:#ff2e63;
+  color:white;
+}
+#yes:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 20px #ff2e63;
+}
+
+#no{
+  background:#ffffff;
+  color:#ff2e63;
+  position:relative;
+}
+
+/* celebration */
+#result{
+  display:none;
+}
+#result h2{
+  font-family:"Great Vibes",cursive;
+  font-size:48px;
+  margin-bottom:10px;
+  color:#fff0f6;
+}
+.hearts span{
+  position:fixed;
+  font-size:20px;
+  animation: floatUp 4s linear infinite;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Pari ❤️</h1>
+  <p>
+    I love you Pari.  
+    You are the most precious thing that has ever happened to me.  
+    Every smile of yours feels like home, every moment with you feels magical.  
+    You make my world softer, warmer, and more beautiful just by existing.
+    <br><br>
+    So today, tomorrow, and always…
+  </p>
+
+  <h2 style="margin-top:15px">Will you be my Valentine?</h2>
+
+  <div class="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙄</button>
+  </div>
+</div>
+
+<div class="card" id="result">
+  <h2>Yayyy 🥰</h2>
+  <p>
+    I knew it ❤️  
+    You are my Valentine, my favorite person, my safe place.  
+    I promise to love you more every single day,  
+    to choose you again and again, and  
+    to make you smile even on the quiet days.
+    <br><br>
+    Forever yours 💕
+  </p>
+</div>
+
+<script>
+/* roses rain */
+for(let i=0;i<80;i++){
+  let r=document.createElement("div");
+  r.className="rose";
+  r.innerText="🌹";
+  r.style.left=Math.random()*100+"vw";
+  r.style.animationDuration=5+Math.random()*5+"s";
+  r.style.fontSize=18+Math.random()*20+"px";
+  document.body.appendChild(r);
+}
+
+/* no button runs away */
+const noBtn=document.getElementById("no");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.position="absolute";
+  noBtn.style.left=Math.random()*80+"%";
+  noBtn.style.top=Math.random()*80+"%";
+});
+
+/* yes button */
+document.getElementById("yes").onclick=()=>{
+  document.getElementById("card").style.display="none";
+  document.getElementById("result").style.display="block";
+
+  setInterval(()=>{
+    let h=document.createElement("span");
+    h.innerText="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="0";
+    h.style.fontSize=16+Math.random()*20+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },200);
+};
+</script>
+
+</body>
+</html>
